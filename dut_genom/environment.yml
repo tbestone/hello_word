@@ -1,0 +1,44 @@
+# Kurulum:
+#   conda env create -f environment.yml      (mamba ile daha hızlı)
+#   conda activate dut_genom
+# Not: BRAKER3 ve InterProScan bağımlılıkları nedeniyle ayrı kurulması önerilir:
+#   singularity pull braker3.sif docker://teambraker/braker3:latest
+name: dut_genom
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.9
+  - fastqc
+  - multiqc
+  - fastp
+  - seqkit
+  - jellyfish
+  - genomescope2
+  - hifiasm
+  - flye
+  - spades
+  - minimap2
+  - bwa-mem2
+  - samtools>=1.16
+  - bcftools>=1.16
+  - htslib
+  - pilon
+  - purge_dups
+  - quast
+  - busco>=5
+  - merqury
+  - meryl
+  - repeatmodeler
+  - repeatmasker
+  - hisat2
+  - gffread
+  - eggnog-mapper
+  - snpeff
+  - vcftools
+  - plink
+  - admixture
+  - iqtree>=2
+  - orthofinder
+  - r-base
+  - r-ggplot2

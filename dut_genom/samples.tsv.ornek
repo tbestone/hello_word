@@ -1,0 +1,10 @@
+# sample_id	type	read1	read2
+# type: hifi | ont | illumina | rnaseq   (tek uçlu okumalarda read2 = -)
+# Sütunlar TAB ile ayrılmalıdır.
+Malba_HiFi	hifi	/veri/ham/Malba_hifi.fastq.gz	-
+Malba_WGS	illumina	/veri/ham/Malba_R1.fastq.gz	/veri/ham/Malba_R2.fastq.gz
+Mnigra_01	illumina	/veri/ham/Mnigra01_R1.fastq.gz	/veri/ham/Mnigra01_R2.fastq.gz
+Mrubra_01	illumina	/veri/ham/Mrubra01_R1.fastq.gz	/veri/ham/Mrubra01_R2.fastq.gz
+Malba_02	illumina	/veri/ham/Malba02_R1.fastq.gz	/veri/ham/Malba02_R2.fastq.gz
+Malba_yaprak	rnaseq	/veri/ham/yaprak_R1.fastq.gz	/veri/ham/yaprak_R2.fastq.gz
+Malba_meyve	rnaseq	/veri/ham/meyve_R1.fastq.gz	/veri/ham/meyve_R2.fastq.gz

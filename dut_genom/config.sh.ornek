@@ -1,0 +1,51 @@
+# =============================================================================
+# Dut genom analizi — AYAR DOSYASI
+# Kopyalayın:  cp config.sh.ornek config.sh   ve kendi değerlerinizi girin.
+# =============================================================================
+
+PROJECT="morus_alba"
+OUTDIR="$PWD/sonuclar"
+SAMPLES="$PWD/samples.tsv"
+THREADS=32
+MEMORY_GB=128
+
+# --- Montaj -----------------------------------------------------------------
+# De novo montaj yapılacaksa samples.tsv'deki uzun okuma örneğinin ID'si:
+ASSEMBLY_SAMPLE="Malba_HiFi"
+# Montaj yapmayıp hazır referans kullanacaksanız ASSEMBLY_SAMPLE="" bırakın ve:
+# REFERENCE="/veri/referans/Morus_notabilis.fa"
+REFERENCE=""
+EXPECTED_GENOME_SIZE="350m"
+PLOIDY=2                       # M. alba çoğunlukla diploid (2n=28); poliploid örneklerde değiştirin
+RUN_PURGE_DUPS="yes"
+KMER=21
+
+# --- BUSCO ------------------------------------------------------------------
+BUSCO_LINEAGES="embryophyta_odb10 eudicots_odb10"
+BUSCO_DOWNLOAD_PATH=""
+
+# --- Anotasyon --------------------------------------------------------------
+# Örn. OrthoDB Viridiplantae protein seti:
+#   wget https://bioinf.uni-greifswald.de/bioinf/partitioned_odb11/Viridiplantae.fa.gz
+PROTEIN_DB="/veri/db/Viridiplantae.fa"
+SPECIES_NAME="Morus_alba"
+EGGNOG_DATA_DIR="/veri/db/eggnog"
+RUN_INTERPROSCAN="no"
+
+# --- Varyant filtreleri -----------------------------------------------------
+MIN_QUAL=30
+MIN_DP=5
+MAX_DP=200                     # ~ ortalama derinliğin 2-3 katı önerilir
+MIN_MQ=30
+MAF=0.05
+MAX_MISSING=0.2
+ADMIXTURE_K_MIN=2
+ADMIXTURE_K_MAX=8
+POP_FILE="$PWD/populasyonlar.tsv"   # örnek<TAB>popülasyon ; yoksa ""
+
+# --- SnpEff -----------------------------------------------------------------
+SNPEFF_DB=""
+
+# --- Karşılaştırmalı genomik ------------------------------------------------
+COMPARE_GENOMES_DIR="/veri/diger_genomlar"      # M. notabilis, M. indica vb. *.fa
+COMPARE_PROTEOMES_DIR="/veri/diger_proteomlar"  # Ficus, Cannabis, Prunus vb. *.fa
